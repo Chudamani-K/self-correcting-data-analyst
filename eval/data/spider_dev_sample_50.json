@@ -1,0 +1,302 @@
+[
+  {
+    "question_id": 6,
+    "db_id": "concert_singer",
+    "question": "Show the name and the release year of the song by the youngest singer.",
+    "gold_sql": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1"
+  },
+  {
+    "question_id": 27,
+    "db_id": "concert_singer",
+    "question": "What is the year that had the most concerts?",
+    "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "question_id": 51,
+    "db_id": "pets_1",
+    "question": "Find number of pets owned by students who are older than 20.",
+    "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20"
+  },
+  {
+    "question_id": 61,
+    "db_id": "pets_1",
+    "question": "Find the major and age of students who do not have a cat pet.",
+    "gold_sql": "SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')"
+  },
+  {
+    "question_id": 65,
+    "db_id": "pets_1",
+    "question": "Find the first name and age of students who have a dog but do not have a cat as a pet.",
+    "gold_sql": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')"
+  },
+  {
+    "question_id": 94,
+    "db_id": "car_1",
+    "question": "What is the full name of each car maker, along with its id and how many models it produces?",
+    "gold_sql": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;"
+  },
+  {
+    "question_id": 95,
+    "db_id": "car_1",
+    "question": "Which model of the car has the minimum horsepower?",
+    "gold_sql": "SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;"
+  },
+  {
+    "question_id": 99,
+    "db_id": "car_1",
+    "question": "Find the name of the makers that produced some cars in the year of 1970?",
+    "gold_sql": "SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';"
+  },
+  {
+    "question_id": 104,
+    "db_id": "car_1",
+    "question": "What are the different models for the cards produced after 1980?",
+    "gold_sql": "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;"
+  },
+  {
+    "question_id": 159,
+    "db_id": "car_1",
+    "question": "How many cars have a larger accelerate than the car with the largest horsepower?",
+    "gold_sql": "SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate  >  ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );"
+  },
+  {
+    "question_id": 163,
+    "db_id": "car_1",
+    "question": "How many cars has over 6 cylinders?",
+    "gold_sql": "SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;"
+  },
+  {
+    "question_id": 178,
+    "db_id": "car_1",
+    "question": "What are the ids and names of all countries that either have more than 3 car makers or produce fiat model ?",
+    "gold_sql": "select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  3 union select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country join model_list as t3 on t2.id  =  t3.maker where t3.model  =  'fiat';"
+  },
+  {
+    "question_id": 203,
+    "db_id": "flight_2",
+    "question": "How many flights depart from 'APG'?",
+    "gold_sql": "SELECT count(*) FROM FLIGHTS WHERE SourceAirport  =  \"APG\""
+  },
+  {
+    "question_id": 209,
+    "db_id": "flight_2",
+    "question": "How many flights arriving in Aberdeen city?",
+    "gold_sql": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\""
+  },
+  {
+    "question_id": 220,
+    "db_id": "flight_2",
+    "question": "Count the number of United Airlines flights that arrive in Aberdeen.",
+    "gold_sql": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode JOIN AIRLINES AS T3 ON T3.uid  =  T1.Airline WHERE T2.City  =  \"Aberdeen\" AND T3.Airline  =  \"United Airlines\""
+  },
+  {
+    "question_id": 223,
+    "db_id": "flight_2",
+    "question": "Which city has most number of departing flights?",
+    "gold_sql": "SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.SourceAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "question_id": 225,
+    "db_id": "flight_2",
+    "question": "What is the code of airport that has the highest number of flights?",
+    "gold_sql": "SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "question_id": 228,
+    "db_id": "flight_2",
+    "question": "Give the code of the airport with the least flights.",
+    "gold_sql": "SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1"
+  },
+  {
+    "question_id": 238,
+    "db_id": "flight_2",
+    "question": "Which airlines have departing flights from both APG and CVO airports?",
+    "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"APG\" INTERSECT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"CVO\""
+  },
+  {
+    "question_id": 284,
+    "db_id": "employee_hire_evaluation",
+    "question": "Which shop has the most employees? Give me the shop name.",
+    "gold_sql": "SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id  =  t2.shop_id GROUP BY t1.shop_id ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "question_id": 285,
+    "db_id": "employee_hire_evaluation",
+    "question": "Find the name of the shops that do not hire any employee.",
+    "gold_sql": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)"
+  },
+  {
+    "question_id": 344,
+    "db_id": "cre_Doc_Template_Mgt",
+    "question": "Return the code of the template type that is most commonly used in documents.",
+    "gold_sql": "SELECT T1.template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id GROUP BY T1.template_type_code ORDER BY count(*) DESC LIMIT 1"
+  },
+  {
+    "question_id": 348,
+    "db_id": "cre_Doc_Template_Mgt",
+    "question": "What are the type codes and descriptions for all template types?",
+    "gold_sql": "SELECT template_type_code ,  template_type_description FROM Ref_template_types"
+  },
+  {
+    "question_id": 352,
+    "db_id": "cre_Doc_Template_Mgt",
+    "question": "Return the type code of the template type with the description \"Book\".",
+    "gold_sql": "SELECT template_type_code FROM Ref_template_types WHERE template_type_description  =  \"Book\""
+  },
+  {
+    "question_id": 367,
+    "db_id": "cre_Doc_Template_Mgt",
+    "question": "Show all document ids and the number of paragraphs in each document. Order by document id.",
+    "gold_sql": "SELECT document_id ,  count(*) FROM Paragraphs GROUP BY document_id ORDER BY document_id"
+  },
+  {
+    "question_id": 389,
+    "db_id": "course_teach",
+    "question": "Show the name of teachers aged either 32 or 33?",
+    "gold_sql": "SELECT Name FROM teacher WHERE Age  =  32 OR Age  =  33"
+  },
+  {
+    "question_id": 429,
+    "db_id": "wta_1",
+    "question": "Find the total number of players.",
+    "gold_sql": "SELECT count(*) FROM players"
+  },
+  {
+    "question_id": 432,
+    "db_id": "wta_1",
+    "question": "Count the number of matches.",
+    "gold_sql": "SELECT count(*) FROM matches"
+  },
+  {
+    "question_id": 457,
+    "db_id": "wta_1",
+    "question": "List the first and last name of all players who are left / L hand in the order of birth date.",
+    "gold_sql": "SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date"
+  },
+  {
+    "question_id": 459,
+    "db_id": "wta_1",
+    "question": "Find the first name and country code of the player who did the most number of tours.",
+    "gold_sql": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id ORDER BY T2.tours DESC LIMIT 1"
+  },
+  {
+    "question_id": 501,
+    "db_id": "battle_death",
+    "question": "What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?",
+    "gold_sql": "SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I'"
+  },
+  {
+    "question_id": 517,
+    "db_id": "student_transcripts_tracking",
+    "question": "How many departments offer any degree?",
+    "gold_sql": "SELECT count(DISTINCT department_id) FROM Degree_Programs"
+  },
+  {
+    "question_id": 558,
+    "db_id": "student_transcripts_tracking",
+    "question": "What is the first, middle, and last name of the earliest school graduate?",
+    "gold_sql": "SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_left ASC LIMIT 1"
+  },
+  {
+    "question_id": 563,
+    "db_id": "student_transcripts_tracking",
+    "question": "On average, when were the transcripts printed?",
+    "gold_sql": "SELECT avg(transcript_date) FROM Transcripts"
+  },
+  {
+    "question_id": 574,
+    "db_id": "student_transcripts_tracking",
+    "question": "What is the date and id of the transcript with the least number of results?",
+    "gold_sql": "SELECT T2.transcript_date ,  T1.transcript_id FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id  =  T2.transcript_id GROUP BY T1.transcript_id ORDER BY count(*) ASC LIMIT 1"
+  },
+  {
+    "question_id": 603,
+    "db_id": "tvshow",
+    "question": "How many TV Channel using language English?",
+    "gold_sql": "SELECT count(*) FROM TV_Channel WHERE LANGUAGE = \"English\";"
+  },
+  {
+    "question_id": 616,
+    "db_id": "tvshow",
+    "question": "What are 3 most highly rated episodes in the TV series table and what were those ratings?",
+    "gold_sql": "SELECT Episode ,  Rating FROM TV_series ORDER BY Rating DESC LIMIT 3;"
+  },
+  {
+    "question_id": 665,
+    "db_id": "poker_player",
+    "question": "What is the birth date of the poker player with the lowest earnings?",
+    "gold_sql": "SELECT T1.Birth_Date FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1"
+  },
+  {
+    "question_id": 714,
+    "db_id": "world_1",
+    "question": "What are the population and life expectancies in Brazil?",
+    "gold_sql": "SELECT Population ,  LifeExpectancy FROM country WHERE Name  =  \"Brazil\""
+  },
+  {
+    "question_id": 718,
+    "db_id": "world_1",
+    "question": "What is the average expected life expectancy for countries in the region of Central Africa?",
+    "gold_sql": "SELECT avg(LifeExpectancy) FROM country WHERE Region  =  \"Central Africa\""
+  },
+  {
+    "question_id": 733,
+    "db_id": "world_1",
+    "question": "What is the number of distinct languages used around the world?",
+    "gold_sql": "SELECT count(DISTINCT LANGUAGE) FROM countrylanguage"
+  },
+  {
+    "question_id": 777,
+    "db_id": "world_1",
+    "question": "What are the Asian countries which have a population larger than that of any country in Africa?",
+    "gold_sql": "SELECT Name FROM country WHERE Continent  =  \"Asia\"  AND population  >  (SELECT min(population) FROM country WHERE Continent  =  \"Africa\")"
+  },
+  {
+    "question_id": 781,
+    "db_id": "world_1",
+    "question": "Give the country codes for countries in which people speak langauges that are not English.",
+    "gold_sql": "SELECT DISTINCT CountryCode FROM countrylanguage WHERE LANGUAGE != \"English\""
+  },
+  {
+    "question_id": 825,
+    "db_id": "orchestra",
+    "question": "What are the names of conductors, ordered by age?",
+    "gold_sql": "SELECT Name FROM conductor ORDER BY Age ASC"
+  },
+  {
+    "question_id": 828,
+    "db_id": "orchestra",
+    "question": "What are the record companies of orchestras in descending order of years in which they were founded?",
+    "gold_sql": "SELECT Record_Company FROM orchestra ORDER BY Year_of_Founded DESC"
+  },
+  {
+    "question_id": 864,
+    "db_id": "network_1",
+    "question": "Show the names and grades of each high schooler.",
+    "gold_sql": "SELECT name ,  grade FROM Highschooler"
+  },
+  {
+    "question_id": 867,
+    "db_id": "network_1",
+    "question": "What is the grade of each high schooler?",
+    "gold_sql": "SELECT grade FROM Highschooler"
+  },
+  {
+    "question_id": 890,
+    "db_id": "network_1",
+    "question": "Show the names of all of the high schooler Kyle's friends.",
+    "gold_sql": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\""
+  },
+  {
+    "question_id": 980,
+    "db_id": "dog_kennels",
+    "question": "How many owners temporarily do not have any dogs?",
+    "gold_sql": "SELECT count(*) FROM Owners WHERE owner_id NOT IN ( SELECT owner_id FROM Dogs )"
+  },
+  {
+    "question_id": 1006,
+    "db_id": "singer",
+    "question": "List the name of singers whose citizenship is not \"France\".",
+    "gold_sql": "SELECT Name FROM singer WHERE Citizenship != \"France\""
+  }
+]
