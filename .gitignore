@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime data and outputs: databases, Chroma store, run history and
+# conversation checkpoints (datasets come from scripts/download_data.py)
+/data/
+logs/
+outputs/
+*.part
+
+# Resume state of multi-day eval experiments (refers to runs in the local database)
+eval/data/experiments/
