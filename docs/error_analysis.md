@@ -370,19 +370,6 @@ days per run.
 
 ---
 
-## Appendix: how this was produced
-
-- **Data:** `data/app.db`, tables `eval_results` and `eval_runs`. Read with
-  SELECT only.
-- **Re-execution:** every gold and failed predicted query was run through the
-  project's read-only connection (`connect_readonly`, `mode=ro`).
-- **Looser comparisons:** computed in a scratch script; nothing was written back.
-- **Few-shot retrieval** for q94, q99, q459, q867 and q890 was re-queried from
-  the existing Chroma index (no LLM calls).
-- **Not checked:** the content of the Writer's plans, which the eval doesn't
-  store, and whether repeated runs of one config agree. Both are listed as gaps
-  above.
-
 **Source on the Spider evaluator** (column order ignored, multiset rows,
 ordered only with ORDER BY): Zhong et al., *Semantic Evaluation for Text-to-SQL
 with Distilled Test Suites*, <https://arxiv.org/pdf/2010.02840>. The exact

@@ -1,4 +1,4 @@
-# Recommendation 1: a more reliable measurement
+# A more reliable measurement
 
 *8 Dec 2026. This step follows [the error analysis](error_analysis.md). It
 changes only how results are measured and reported: no prompt, agent or model

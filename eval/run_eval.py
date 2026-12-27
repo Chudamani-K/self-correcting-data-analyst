@@ -66,7 +66,7 @@ def evaluate(run_id: str, config: str, questions: list[EvalQuestion]) -> None:
     for i, q in enumerate(todo, start=1):
         start = time.perf_counter()
         pred = predict(q)
-        latency = time.perf_counter() - start  # LLM time only, excludes scoring
+        latency = time.perf_counter() - start  # includes rate-limiter waiting and retries; excludes scoring
         correct, category, error = score(q, pred)
         first_correct = None
         if pred.first_sql is not None:  # only the graph configs have a separate first attempt

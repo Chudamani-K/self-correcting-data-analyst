@@ -1,0 +1,15 @@
+run_id,config,model,question_set,planned_questions,answered_questions,correct_strict,correct_any_column_order,started_at,finished_at
+8b22ee128648,baseline,gemini:gemini-4-hydrogen,sample_50,50,11,8,8,2026-12-07T10:24:32+00:00,
+fb009f5d42d8,baseline,groq:openai/gpt-oss-120b,sample_50,50,50,36,37,2026-12-07T10:59:38+00:00,2026-12-07T11:09:41+00:00
+1c1a2fcc0ed7,explorer,groq:openai/gpt-oss-120b,sample_50,50,50,36,36,2026-12-07T11:24:00+00:00,2026-12-07T11:34:04+00:00
+e5e64f4749a6,debugger,groq:openai/gpt-oss-120b,sample_50,50,50,33,33,2026-12-07T11:52:46+00:00,2026-12-07T12:03:38+00:00
+b3461011b4c2,baseline,groq:openai/gpt-oss-20b,sample_50,50,50,36,37,2026-12-07T12:23:36+00:00,2026-12-07T12:33:39+00:00
+eea94f90687d,debugger,groq:openai/gpt-oss-20b,sample_50,50,50,34,35,2026-12-07T12:33:45+00:00,2026-12-07T12:44:13+00:00
+a5db2940c579,full,groq:openai/gpt-oss-120b,sample_50,50,50,32,32,2026-12-07T14:50:07+00:00,2026-12-08T15:24:31+00:00
+a862954300f3,baseline,groq:openai/gpt-oss-120b,sample_50,50,50,37,37,2026-12-08T16:06:05+00:00,2026-12-08T16:16:09+00:00
+ef33276c49a3,explorer,groq:openai/gpt-oss-120b,tune,100,100,74,80,2026-12-08T16:26:43+00:00,2026-12-08T16:46:49+00:00
+c40e0b795f0a,explorer_profiled,groq:openai/gpt-oss-120b,tune,100,100,72,78,2026-12-08T16:47:01+00:00,2026-12-10T09:36:39+00:00
+976f11f8986c,explorer,groq:openai/gpt-oss-120b,test,200,200,148,152,2026-12-10T09:36:51+00:00,2026-12-12T16:34:26+00:00
+c453453d5c02,explorer_profiled,groq:openai/gpt-oss-120b,test,200,200,145,150,2026-12-12T16:34:39+00:00,2026-12-16T12:59:56+00:00
+4355f9fadb75,explorer,groq:openai/gpt-oss-120b,test,200,200,151,155,2026-12-16T13:00:03+00:00,2026-12-19T08:58:08+00:00
+cb6a2867ba86,explorer_profiled,groq:openai/gpt-oss-120b,test,200,200,145,150,2026-12-19T08:58:26+00:00,2026-12-23T05:05:19+00:00

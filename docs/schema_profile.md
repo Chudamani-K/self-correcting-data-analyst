@@ -1,4 +1,4 @@
-# Recommendation 2: data quirks and join paths in the schema summary
+# Data quirks and join paths in the schema summary
 
 Status: **final** (2026-12-23). All six runs are complete: two on the tune split, four on the 200-question
 test split.

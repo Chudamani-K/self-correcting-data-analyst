@@ -23,7 +23,7 @@ CONFIG_ORDER = ["baseline", "explorer", "explorer_profiled", "debugger", "full"]
 CONFIG_LABEL = {
     "baseline": "1. One-shot baseline",
     "explorer": "2. + Schema Explorer",
-    "explorer_profiled": "2b. + data-quirk notes (Rec. 2)",
+    "explorer_profiled": "2b. + data-quirk notes",
     "debugger": "3. + Debugger loop",
     "full": "4. + Few-shot and glossary",
 }
@@ -48,8 +48,8 @@ def _pct(value: float | None) -> str:
 
 def results_markdown(runs: list[dict]) -> str:
     lines = ["| Config | Model | Question set | Questions | Execution accuracy (strict) | Any column order "
-             "| Strict, excl. audited | First attempt | Avg retries | Latency (s) | Tokens / q | Run |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| Strict, excl. audited | First attempt | Avg retries | Tokens / q | Run |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in best_runs(runs):
         if r["model"].startswith("gemini:"):
             continue
@@ -63,7 +63,7 @@ def results_markdown(runs: list[dict]) -> str:
             f"| {r.get('question_set', '')} | {done} "
             f"| {_pct(r['accuracy_pct'])} | {_pct(extra['any_order_pct'])} | {excl} "
             f"| {_pct(r['first_attempt_pct'])} | {r['avg_retries'] or 0:.2f} "
-            f"| {r['avg_latency_s'] or 0:.1f} | {r['avg_tokens'] or 0:.0f} | `{r['run_id']}` |")
+            f"| {r['avg_tokens'] or 0:.0f} | `{r['run_id']}` |")
     judges = store.judgement_summaries()
     if judges:
         j = max(judges, key=lambda row: (row["n"], row["started_at"]))
