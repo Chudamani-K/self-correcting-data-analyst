@@ -9,6 +9,8 @@ Quality is measured with an eval harness on Spider: execution accuracy against
 gold SQL, with the same questions for each configuration and the results stored
 in SQLite.
 
+<img src="docs/screenshots/answer.png" alt="A question answered with a chart, plan and SQL" width="700">
+
 **Status:** four configurations evaluated on 50 Spider dev questions, and data-quirk notes tested on 200 held-out questions.
 
 ---
