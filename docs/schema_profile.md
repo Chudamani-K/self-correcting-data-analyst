@@ -33,7 +33,7 @@ prompts, same settings, so a paired comparison isolates the effect of the profil
 | test run 2, old | test 200 | explorer | 4355f9fadb75 |
 | test run 2, new | test 200 | explorer_profiled | cb6a2867ba86 |
 
-## Results (the pre-declared test)
+## Results (the planned test evaluation)
 
 | Comparison | Strict | Any column order | Discordant (old only / new only) | McNemar p (strict) |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ prompts, same settings, so a paired comparison isolates the effect of the profil
 none of it statistically significant. The two copies of the same config differ by up to 1.5 points, so the
 difference is close to run-to-run noise.
 
-## Why it scores lower: flight_2 (a post-hoc look, clearly labelled)
+## Why the score is lower: flight_2 (additional analysis after the test)
 
 The questions the old summary gets right and the new one gets wrong are the same in every pairing: q206, q215,
 q217, q218, q253, q257 (and q222 in run 1). All are on `flight_2`, the database whose airport codes are stored with
@@ -59,7 +59,8 @@ SELECT count(*) FROM flights WHERE DestAirport = 'ATO'        -- gold: 0
 SELECT count(*) FROM flights WHERE TRIM(DestAirport) = 'ATO'  -- new summary: 7 (the true count)
 ```
 
-So on flight_2 the feature does exactly what it was built for, and the benchmark punishes it. Splitting the score:
+On flight_2, the feature identifies and handles the leading-space issue. The benchmark marks the corrected SQL as
+incorrect. Splitting the score:
 
 | Run | flight_2 (15 q) | All other questions (185 q) |
 |---|---|---|
@@ -69,16 +70,16 @@ So on flight_2 the feature does exactly what it was built for, and the benchmark
 | new, run 2 | 4 / 15 | 76.2% |
 
 Without flight_2 the new summary is ahead in both pairs (run 1: 0 old-only vs 4 new-only, p = 0.125; run 2: 1 vs 3,
-p = 0.63). That is a hint, not evidence: the split was chosen after seeing the results, and neither p-value is below
-0.05. The new-only wins elsewhere are a mix: q147 (car_1) uses the printed join path, while q535, q897 and q981 also
-flip between two runs of the *old* config, so they look like noise.
+p = 0.63). This is exploratory analysis because the questions were selected after observing the results. Neither
+p-value is below 0.05. The new-only wins elsewhere are a mix: q147 (car_1) uses the printed join path, while q535,
+q897 and q981 also flip between two runs of the *old* config, so they look like noise.
 
 ## Decision
 
-* Keep `SCHEMA_PROFILE=false` as the default. The pre-declared test shows no gain, and I won't claim one.
-* Summary: "The profile makes the model handle dirty data correctly (it
-  trims padded codes), but Spider's gold SQL ignores that data defect, so execution accuracy cannot show the
-  benefit; outside that database the effect is +1 to +2 points and not significant at n = 200."
+* Keep `SCHEMA_PROFILE=false` as the default. The planned test evaluation shows no measurable improvement.
+* Summary: "The profile helps the model handle padded airport codes by trimming whitespace. However, Spider's gold
+  SQL does not account for this data issue, so the corrected query receives a lower execution-accuracy score. On the
+  remaining databases, the results are slightly better, but the difference is not statistically significant."
 * A real test of the feature needs a benchmark whose gold SQL handles dirty data (for example BIRD dev), or a fixed
   gold file for flight_2. Both are larger pieces of work and are not started.
 
